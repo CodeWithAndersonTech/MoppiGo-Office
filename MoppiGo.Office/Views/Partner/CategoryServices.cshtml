@@ -1,0 +1,704 @@
+@model List<MoppiGo.Office.Models.SystemService>
+@{
+    ViewData["Title"] = "MoppiGo | Hizmet Seçimi";
+    Layout = null;
+    var category = ViewBag.Category as MoppiGo.Office.Models.ServiceCategory;
+    var selectedServiceIds = ViewBag.SelectedServiceIds as HashSet<int> ?? new HashSet<int>();
+    var partnerServices = ViewBag.PartnerServices as List<MoppiGo.Office.Models.PartnerService> ?? new List<MoppiGo.Office.Models.PartnerService>();
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/onboarding.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #121212;
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .header {
+            background: #1c1c1c;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .brand {
+            color: #FF7A00;
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: 0.1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #ccc;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .nav-link:hover {
+            background: #2a2a2a;
+            color: #FF7A00;
+        }
+
+        .btn-logout {
+            padding: 0.5rem 1.5rem;
+            background: #d32f2f;
+            color: #fff;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .btn-logout:hover {
+            background: #b71c1c;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .back-button {
+            padding: 0.5rem 1.2rem;
+            background: #2a2a2a;
+            color: #fff;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .back-button:hover {
+            background: #333;
+        }
+
+        .page-header-content {
+            flex: 1 1 280px;
+        }
+
+        .page-header h1 {
+            color: #FF7A00;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .category-icon-header {
+            font-size: 2rem;
+        }
+
+        .page-header p {
+            color: #aaa;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .service-card {
+            background: #1c1c1c;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            position: relative;
+        }
+
+        .service-card:hover {
+            border-color: #333;
+            transform: translateY(-3px);
+        }
+
+        .service-card.selected {
+            border-color: #FF7A00;
+            background: #252525;
+        }
+
+        .service-switch {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 50px;
+            height: 28px;
+            cursor: pointer;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 28px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #444;
+            transition: 0.3s;
+            border-radius: 28px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: 0.3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #FF7A00;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(22px);
+        }
+
+        input:focus + .slider {
+            box-shadow: 0 0 1px #FF7A00;
+        }
+
+        .service-name {
+            color: #fff;
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            padding-right: 2rem;
+        }
+
+        .service-description {
+            color: #aaa;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+
+        .service-actions {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #2a2a2a;
+        }
+
+        .btn-price {
+            flex: 1;
+            padding: 0.6rem 1rem;
+            background: #FF7A00;
+            color: #fff;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            transition: all 0.3s;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .btn-price:hover {
+            background: #e96f00;
+            transform: translateY(-2px);
+        }
+
+        .btn-price:disabled {
+            background: #444;
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        .selected-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: #4caf50;
+            color: #fff;
+            border-radius: 1rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #aaa;
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .action-bar {
+            background: #1c1c1c;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            margin-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .selected-count {
+            color: #FF7A00;
+            font-weight: 600;
+        }
+
+        .btn-save {
+            padding: 0.75rem 2rem;
+            background: #FF7A00;
+            color: #fff;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .btn-save:hover {
+            background: #e96f00;
+            transform: translateY(-2px);
+        }
+
+        .filters-section {
+            background: #1c1c1c;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            background-color: #2a2a2a;
+            border: 1px solid #333;
+            border-radius: 0.5rem;
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #FF7A00;
+            box-shadow: 0 0 0 3px rgba(255, 122, 0, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa;
+            font-size: 1.1rem;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.6rem 1.2rem;
+            background: #2a2a2a;
+            border: 1px solid #444;
+            border-radius: 0.5rem;
+            color: #ccc;
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover {
+            background: #333;
+            border-color: #555;
+        }
+
+        .filter-btn.active {
+            background: #FF7A00;
+            border-color: #FF7A00;
+            color: #fff;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: #aaa;
+        }
+
+        .no-results-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        @@media (max-width: 768px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filters-section {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                min-width: 100%;
+            }
+
+            .filter-buttons {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .filter-btn {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="brand">MoppiGo</div>
+        <div class="nav-links">
+            <a href="@Url.Action("Dashboard")" class="nav-link">Panel</a>
+            <a href="@Url.Action("Regions")" class="nav-link">Bölgelerim</a>
+            <a href="@Url.Action("Services")" class="nav-link">Hizmetlerim</a>
+            <a href="@Url.Action("RegionServices")" class="nav-link">Bölge Hizmetleri</a>
+            <a href="@Url.Action("Logout")" class="btn-logout">Çıkış Yap</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="page-header">
+            <a href="@Url.Action("Services")" class="back-button">
+                ← Geri
+            </a>
+            <div class="page-header-content">
+                @if (category != null)
+                {
+                    <h1>
+                        <span class="category-icon-header">@category.Icon</span>
+                        @category.Name - Hizmet Seçimi
+                    </h1>
+                    <p>Sunulan hizmetlerden seçim yapın ve bölgelerinize fiyat belirleyin</p>
+                }
+            </div>
+        </div>
+
+        <div class="filters-section">
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" 
+                       id="searchInput" 
+                       class="search-input" 
+                       placeholder="Hizmet ara..." 
+                       onkeyup="filterServices()" />
+            </div>
+            <div class="filter-buttons">
+                <button type="button" class="filter-btn active" data-filter="all" onclick="setFilter('all')">
+                    Tümü
+                </button>
+                <button type="button" class="filter-btn" data-filter="active" onclick="setFilter('active')">
+                    Aktif Hizmetler
+                </button>
+                <button type="button" class="filter-btn" data-filter="inactive" onclick="setFilter('inactive')">
+                    Pasif Hizmetler
+                </button>
+            </div>
+        </div>
+
+        <form method="post" asp-action="SelectServices" asp-route-categoryId="@category?.Id">
+            @if (Model != null && Model.Any())
+            {
+                <div class="services-grid" id="servicesGrid">
+                    @foreach (var service in Model)
+                    {
+                        var isSelected = selectedServiceIds.Contains(service.Id);
+                        var partnerService = partnerServices.FirstOrDefault(ps => ps.SystemServiceId == service.Id);
+                        <div class="service-card @(isSelected ? "selected" : "")" 
+                             data-service-id="@service.Id"
+                             data-service-name="@service.Name.ToLower()"
+                             data-service-description="@service.Description.ToLower()"
+                             data-service-status="@(isSelected ? "active" : "inactive")">
+                            <label class="service-switch">
+                                <input type="checkbox" 
+                                       name="selectedServiceIds" 
+                                       value="@service.Id" 
+                                       class="service-toggle"
+                                       @(isSelected ? "checked" : "")
+                                       onchange="toggleService(this, @service.Id)" />
+                                <span class="slider"></span>
+                            </label>
+                            
+                            <div class="service-name">@service.Name</div>
+                            <div class="service-description">@service.Description</div>
+                            
+                            <div class="service-actions" id="actions-@service.Id">
+                                @if (isSelected && partnerService != null)
+                                {
+                                    <a href="@Url.Action("SetPartnerServicePrice", new { partnerServiceId = partnerService.Id })" class="btn-price">
+                                        Fiyat Belirle
+                                    </a>
+                                }
+                                else
+                                {
+                                    <button type="button" class="btn-price" disabled>
+                                        Önce Seçin
+                                    </button>
+                                }
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <div class="action-bar">
+                    <div>
+                        <span class="selected-count" id="selectedCount">@selectedServiceIds.Count</span> hizmet seçildi
+                    </div>
+                    <button type="submit" class="btn-save">Seçimleri Kaydet</button>
+                </div>
+            }
+            else
+            {
+                <div class="empty-state">
+                    <div class="empty-state-icon">🛠️</div>
+                    <h2>Bu kategoride henüz hizmet bulunmuyor</h2>
+                    <p>Sistem hizmetleri burada görüntülenecektir.</p>
+                </div>
+            }
+
+            <div class="no-results" id="noResults" style="display: none;">
+                <div class="no-results-icon">🔍</div>
+                <h3>Arama sonucu bulunamadı</h3>
+                <p>Farklı bir arama terimi veya filtre deneyin.</p>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Partner service mapping - server'dan gelen veri
+        const partnerServiceMap = @Html.Raw(Json.Serialize(partnerServices.ToDictionary(ps => ps.SystemServiceId, ps => ps.Id)));
+        
+        let currentFilter = 'all';
+        
+        function setFilter(filter) {
+            currentFilter = filter;
+            
+            // Update filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.filter === filter) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            filterServices();
+        }
+        
+        function filterServices() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+            const serviceCards = document.querySelectorAll('.service-card');
+            const noResults = document.getElementById('noResults');
+            let visibleCount = 0;
+            
+            serviceCards.forEach(card => {
+                const serviceName = card.dataset.serviceName || '';
+                const serviceDescription = card.dataset.serviceDescription || '';
+                const serviceStatus = card.dataset.serviceStatus || 'inactive';
+                
+                // Search filter
+                const matchesSearch = !searchTerm || 
+                    serviceName.includes(searchTerm) || 
+                    serviceDescription.includes(searchTerm);
+                
+                // Status filter
+                const matchesFilter = currentFilter === 'all' || 
+                    (currentFilter === 'active' && serviceStatus === 'active') ||
+                    (currentFilter === 'inactive' && serviceStatus === 'inactive');
+                
+                if (matchesSearch && matchesFilter) {
+                    card.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            // Show/hide no results message
+            if (visibleCount === 0 && (searchTerm || currentFilter !== 'all')) {
+                noResults.style.display = 'block';
+            } else {
+                noResults.style.display = 'none';
+            }
+        }
+        
+        function toggleService(checkbox, serviceId) {
+            const card = checkbox.closest('.service-card');
+            const actionsDiv = document.getElementById('actions-' + serviceId);
+            const isChecked = checkbox.checked;
+            
+            // Card selected class toggle
+            if (isChecked) {
+                card.classList.add('selected');
+                card.dataset.serviceStatus = 'active';
+            } else {
+                card.classList.remove('selected');
+                card.dataset.serviceStatus = 'inactive';
+            }
+            
+            // Re-apply filters after status change
+            filterServices();
+            
+            // Update action button
+            if (isChecked) {
+                const psId = partnerServiceMap[serviceId];
+                if (psId) {
+                    actionsDiv.innerHTML = `<a href="/partner/partner-service/${psId}/price" class="btn-price">Fiyat Belirle</a>`;
+                } else {
+                    // Henüz kaydedilmemiş, önce kaydetmesi gerekiyor
+                    actionsDiv.innerHTML = `<button type="button" class="btn-price" disabled>Önce Kaydedin</button>`;
+                }
+            } else {
+                actionsDiv.innerHTML = `<button type="button" class="btn-price" disabled>Önce Seçin</button>`;
+            }
+            
+            // Update selected count
+            const selectedCount = document.querySelectorAll('.service-toggle:checked').length;
+            document.getElementById('selectedCount').textContent = selectedCount;
+        }
+        
+        // Initialize selected count on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const selectedCount = document.querySelectorAll('.service-toggle:checked').length;
+            const countElement = document.getElementById('selectedCount');
+            if (countElement) {
+                countElement.textContent = selectedCount;
+            }
+        });
+    </script>
+
+    <!-- Help Icon -->
+    <a href="#" id="helpIcon" class="help-icon" title="Yardım">?</a>
+
+    <!-- Onboarding Modal -->
+    <div id="onboardingOverlay" class="onboarding-overlay"></div>
+    <div id="onboardingModal" class="onboarding-modal">
+        <div class="onboarding-modal-header">
+            <h2>Hizmet Seçimi Rehberi</h2>
+            <button id="onboardingClose" class="onboarding-close">×</button>
+        </div>
+        <div id="onboardingContent" class="onboarding-content">
+            <h3>Hizmet Seçimi Nasıl Yapılır?</h3>
+            <p>Bu sayfada sunulan hizmetlerden seçim yapabilir, aktif/pasif durumlarını yönetebilir ve fiyat belirleyebilirsiniz.</p>
+            
+            <div class="step">
+                <div class="step-title">1. Hizmet Aktifleştirme</div>
+                <p>Hizmet kartının sağ üst köşesindeki <span class="highlight">switch</span> ile hizmeti aktif veya pasif yapabilirsiniz.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-title">2. Fiyat Belirleme</div>
+                <p>Hizmet aktif olduğunda <span class="highlight">"Fiyat Belirle"</span> butonu görünür. Bu butona tıklayarak tüm bölgeler için fiyat belirleyebilirsiniz.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-title">3. Arama ve Filtreleme</div>
+                <p>Üst kısımdaki arama kutusu ile hizmet adı veya açıklamasında arama yapabilirsiniz. Filtre butonları ile aktif/pasif hizmetleri görüntüleyebilirsiniz.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-title">4. Seçimleri Kaydetme</div>
+                <p>Yaptığınız değişiklikleri kaydetmek için sayfanın alt kısmındaki <span class="highlight">"Seçimleri Kaydet"</span> butonuna tıklayın.</p>
+            </div>
+
+            <h3>Önemli Notlar</h3>
+            <ul>
+                <li>Hizmeti aktif yaptıktan sonra mutlaka fiyat belirlemeniz gerekmektedir.</li>
+                <li>Yeni seçimlerinizi kaydetmeden önce fiyat belirleyemezsiniz.</li>
+                <li>Fiyat belirleme sayfasında tüm bölgeleriniz için fiyat girebilirsiniz.</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="~/js/floating-squares.js"></script>
+    <script src="~/js/onboarding.js"></script>
+</body>
+</html>

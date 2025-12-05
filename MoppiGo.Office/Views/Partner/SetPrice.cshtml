@@ -1,0 +1,363 @@
+@model MoppiGo.Office.Models.ViewModels.ServicePriceViewModel
+@{
+    ViewData["Title"] = "MoppiGo | Fiyat Belirle";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/onboarding.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #121212;
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .header {
+            background: #1c1c1c;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .brand {
+            color: #FF7A00;
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: 0.1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #ccc;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .nav-link:hover {
+            background: #2a2a2a;
+            color: #FF7A00;
+        }
+
+        .btn-logout {
+            padding: 0.5rem 1.5rem;
+            background: #d32f2f;
+            color: #fff;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .btn-logout:hover {
+            background: #b71c1c;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .form-card {
+            background: #1c1c1c;
+            padding: 2.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            color: #FF7A00;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: #aaa;
+        }
+
+        .service-info {
+            background: #2a2a2a;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .service-info h3 {
+            color: #FF7A00;
+            margin-bottom: 0.5rem;
+        }
+
+        .service-info p {
+            color: #aaa;
+            margin-top: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #ccc;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.875rem;
+            background-color: #2a2a2a;
+            border: 1px solid #333;
+            border-radius: 0.5rem;
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #FF7A00;
+            box-shadow: 0 0 0 3px rgba(255, 122, 0, 0.1);
+        }
+
+        .regions-table table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #1f1f1f;
+            border-radius: 0.5rem;
+            overflow: hidden;
+        }
+
+        .regions-table th, .regions-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #2d2d2d;
+        }
+
+        .regions-table th {
+            background: #2a2a2a;
+            text-align: left;
+            color: #FF7A00;
+            font-weight: 600;
+        }
+
+        .input-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .currency-symbol {
+            color: #FF7A00;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn-primary {
+            flex: 1;
+            padding: 0.875rem;
+            background-color: #FF7A00;
+            border: none;
+            border-radius: 0.5rem;
+            color: #fff;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #e96f00;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            flex: 1;
+            padding: 0.875rem;
+            background-color: #2a2a2a;
+            border: 1px solid #333;
+            border-radius: 0.5rem;
+            color: #fff;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background-color: #333;
+        }
+
+        .note {
+            color: #888;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="brand">MoppiGo</div>
+        <div class="nav-links">
+            <a href="@Url.Action("Dashboard")" class="nav-link">Panel</a>
+            <a href="@Url.Action("Regions")" class="nav-link">Bölgelerim</a>
+            <a href="@Url.Action("Services")" class="nav-link">Hizmetlerim</a>
+            <a href="@Url.Action("RegionServices")" class="nav-link">Bölge Hizmetleri</a>
+            <a href="@Url.Action("Logout")" class="btn-logout">Çıkış Yap</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="form-card">
+            <div class="page-header">
+                <h1>Fiyat Belirle</h1>
+                <p>Her bölge için ayrı fiyatlandırma yapın</p>
+            </div>
+
+            <div class="service-info">
+                <h3>@Model.ServiceName</h3>
+                <p>@Model.ServiceDescription</p>
+            </div>
+
+            <form method="post" asp-action="SetPartnerServicePrice" asp-route-partnerServiceId="@Model.ServiceId" asp-route-regionId="@ViewBag.RegionId">
+                <div class="form-group">
+                    <label>Bölge Bazlı Fiyatlar (₺)</label>
+                    <div class="regions-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Bölge</th>
+                                    <th>Fiyat</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (int i = 0; i < Model.RegionPrices.Count; i++)
+                                {
+                                    var region = Model.RegionPrices[i];
+                                    <tr>
+                                        <td>
+                                            <strong>@region.RegionName</strong><br />
+                                            <small>@region.District / @region.City</small>
+                                            <input type="hidden" name="regionPrices[@i].RegionId" value="@region.RegionId" />
+                                        </td>
+                                        <td>
+                                            <div class="input-group">
+                                                <span class="currency-symbol">₺</span>
+                                                <input type="number"
+                                                       name="regionPrices[@i].Price"
+                                                       class="form-control"
+                                                       step="0.01"
+                                                       min="0"
+                                                       value="@(region.Price?.ToString("F2") ?? string.Empty)"
+                                                       placeholder="0.00" />
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="note">
+                    * Fiyat girmediğiniz bölgelerde teklif oluşturulmayacak.
+                </div>
+
+                <div class="btn-group">
+                    @if (ViewBag.RegionId != null)
+                    {
+                        <a href="@Url.Action("RegionServiceDetail", new { regionId = ViewBag.RegionId })" class="btn-secondary">İptal</a>
+                    }
+                    else
+                    {
+                        <a href="@Url.Action("CategoryServices", new { categoryId = Model.CategoryId })" class="btn-secondary">İptal</a>
+                    }
+                    <button type="submit" class="btn-primary">Fiyatları Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Help Icon -->
+    <a href="#" id="helpIcon" class="help-icon" title="Yardım">?</a>
+
+    <!-- Onboarding Modal -->
+    <div id="onboardingOverlay" class="onboarding-overlay"></div>
+    <div id="onboardingModal" class="onboarding-modal">
+        <div class="onboarding-modal-header">
+            <h2>Fiyat Belirleme Rehberi</h2>
+            <button id="onboardingClose" class="onboarding-close">×</button>
+        </div>
+        <div id="onboardingContent" class="onboarding-content">
+            <h3>Bölge Bazlı Fiyat Belirleme</h3>
+            <p>Bu sayfada seçtiğiniz hizmet için tüm bölgelerinizde fiyat belirleyebilirsiniz.</p>
+            
+            <div class="step">
+                <div class="step-title">Fiyat Girişi</div>
+                <p>Her bölge için ayrı ayrı fiyat girebilirsiniz. Fiyat alanını boş bırakırsanız, o bölgede bu hizmet fiyatlandırılmamış olur.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-title">Fiyat Formatı</div>
+                <p>Fiyat girerken sadece sayı girin (örnek: 100, 250.50). Sistem otomatik olarak Türk Lirası (₺) formatında gösterir.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-title">Toplu Kaydetme</div>
+                <p>Tüm bölgeler için fiyatları girdikten sonra <span class="highlight">"Fiyatları Kaydet"</span> butonuna tıklayarak tüm fiyatları bir kerede kaydedebilirsiniz.</p>
+            </div>
+
+            <h3>Önemli Notlar</h3>
+            <ul>
+                <li>Fiyat belirlemeden önce mutlaka bölgelerinizi eklemiş olmanız gerekir.</li>
+                <li>Her bölge için farklı fiyatlar belirleyebilirsiniz.</li>
+                <li>Fiyat belirlemeden hizmet aktif olsa bile müşteriler göremez.</li>
+                <li>Fiyatları daha sonra değiştirebilirsiniz.</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="~/js/floating-squares.js"></script>
+    <script src="~/js/onboarding.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,264 @@
+@model List<MoppiGo.Office.Models.Region>
+@{
+    ViewData["Title"] = "MoppiGo | Bölgelerim";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/onboarding.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #121212;
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .header {
+            background: #1c1c1c;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .brand {
+            color: #FF7A00;
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: 0.1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #ccc;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .nav-link:hover {
+            background: #2a2a2a;
+            color: #FF7A00;
+        }
+
+        .btn-logout {
+            padding: 0.5rem 1.5rem;
+            background: #d32f2f;
+            color: #fff;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .btn-logout:hover {
+            background: #b71c1c;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .add-button {
+            padding: 0.75rem 1.5rem;
+            background: #FF7A00;
+            color: #fff;
+            border-radius: 0.75rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .add-button:hover {
+            background: #e96f00;
+            transform: translateY(-2px);
+        }
+
+        .page-header h1 {
+            color: #FF7A00;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: #aaa;
+        }
+
+        .regions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .region-card {
+            background: #1c1c1c;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .region-card:hover {
+            border-color: #FF7A00;
+            transform: translateY(-5px);
+        }
+
+        .region-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .region-name {
+            color: #FF7A00;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .region-details {
+            color: #aaa;
+            margin-top: 0.5rem;
+        }
+
+        .region-details strong {
+            color: #ccc;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #aaa;
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="brand">MoppiGo</div>
+        <div class="nav-links">
+            <a href="@Url.Action("Dashboard")" class="nav-link">Panel</a>
+            <a href="@Url.Action("Regions")" class="nav-link">Bölgelerim</a>
+            <a href="@Url.Action("Services")" class="nav-link">Hizmetlerim</a>
+            <a href="@Url.Action("RegionServices")" class="nav-link">Bölge Hizmetleri</a>
+            <a href="@Url.Action("Logout")" class="btn-logout">Çıkış Yap</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="page-header">
+            <div>
+                <h1>Hizmet Verdiğim Bölgeler</h1>
+                <p>Bu bölgelerde hizmet vermektesiniz</p>
+            </div>
+            <a href="@Url.Action("AddRegion")" class="add-button">+ Yeni Bölge Ekle</a>
+        </div>
+
+        @if (Model != null && Model.Any())
+        {
+            <div class="regions-grid">
+                @foreach (var region in Model)
+                {
+                    <div class="region-card">
+                        <div class="region-icon">📍</div>
+                        <div class="region-name">@region.Name</div>
+                        <div class="region-details">
+                            <strong>Ülke:</strong> @region.Country<br>
+                            <strong>İl:</strong> @region.City<br>
+                            <strong>İlçe:</strong> @region.District
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="empty-state">
+                <div class="empty-state-icon">📍</div>
+                <h2>Henüz bölge eklenmemiş</h2>
+                <p>Hizmet verdiğiniz bölgeler burada görüntülenecektir.</p>
+            </div>
+        }
+    </div>
+
+    <!-- Help Icon -->
+    <a href="#" id="helpIcon" class="help-icon" title="Yardım">?</a>
+
+    <!-- Onboarding Modal -->
+    <div id="onboardingOverlay" class="onboarding-overlay"></div>
+    <div id="onboardingModal" class="onboarding-modal">
+        <div class="onboarding-modal-header">
+            <h2>Bölgelerim Rehberi</h2>
+            <button id="onboardingClose" class="onboarding-close">×</button>
+        </div>
+        <div id="onboardingContent" class="onboarding-content">
+            <h3>Bölge Yönetimi</h3>
+            <p>Bu sayfada hizmet verdiğiniz tüm bölgeleri görüntüleyebilir ve yönetebilirsiniz.</p>
+            
+            <div class="step">
+                <div class="step-title">Yeni Bölge Ekleme</div>
+                <p>Sayfanın üst kısmındaki <span class="highlight">"Yeni Bölge Ekle"</span> butonuna tıklayarak yeni bir bölge ekleyebilirsiniz.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-title">Bölge Bilgileri</div>
+                <p>Her bölge kartında şu bilgiler görüntülenir:</p>
+                <ul>
+                    <li>Bölge adı</li>
+                    <li>Ülke, il ve ilçe bilgileri</li>
+                </ul>
+            </div>
+
+            <h3>Önemli Notlar</h3>
+            <ul>
+                <li>Bir bölge ekledikten sonra, o bölge için hizmet fiyatlarını belirleyebilirsiniz.</li>
+                <li>Bölge ekledikten sonra "Bölge Hizmetleri" sayfasından o bölgedeki hizmetleri yönetebilirsiniz.</li>
+                <li>Her bölge için farklı fiyatlar belirleyebilirsiniz.</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="~/js/floating-squares.js"></script>
+    <script src="~/js/onboarding.js"></script>
+</body>
+</html>
+

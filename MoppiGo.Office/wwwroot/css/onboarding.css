@@ -1,0 +1,183 @@
+/* Onboarding Help System */
+.help-icon {
+    position: fixed;
+    top: 1.5rem;
+    right: 1.5rem;
+    width: 45px;
+    height: 45px;
+    background: #FF7A00;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(255, 122, 0, 0.4);
+    transition: all 0.3s;
+    font-size: 1.5rem;
+    color: #fff;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.help-icon:hover {
+    background: #e96f00;
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(255, 122, 0, 0.6);
+}
+
+.onboarding-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 2000;
+    backdrop-filter: blur(4px);
+}
+
+.onboarding-modal {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #1c1c1c;
+    border-radius: 1rem;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    z-index: 2001;
+    max-width: 600px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    border: 2px solid #FF7A00;
+}
+
+.onboarding-modal-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid #333;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, #FF7A00 0%, #e96f00 100%);
+    border-radius: 1rem 1rem 0 0;
+}
+
+.onboarding-modal-header h2 {
+    color: #fff;
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.onboarding-close {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: #fff;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+
+.onboarding-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(90deg);
+}
+
+.onboarding-content {
+    padding: 2rem;
+    color: #fff;
+}
+
+.onboarding-content h3 {
+    color: #FF7A00;
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.onboarding-content h3:first-child {
+    margin-top: 0;
+}
+
+.onboarding-content p {
+    color: #ccc;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+}
+
+.onboarding-content ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 1rem 0;
+}
+
+.onboarding-content li {
+    color: #ccc;
+    padding: 0.5rem 0;
+    padding-left: 1.5rem;
+    position: relative;
+    line-height: 1.6;
+}
+
+.onboarding-content li:before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #FF7A00;
+    font-weight: bold;
+}
+
+.onboarding-content .highlight {
+    color: #FF7A00;
+    font-weight: 600;
+}
+
+.onboarding-content .step {
+    background: #2a2a2a;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    margin: 1rem 0;
+    border-left: 3px solid #FF7A00;
+}
+
+.onboarding-content .step-title {
+    color: #FF7A00;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+@media (max-width: 768px) {
+    .help-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1.3rem;
+        top: 1rem;
+        right: 1rem;
+    }
+
+    .onboarding-modal {
+        width: 95%;
+        max-height: 90vh;
+    }
+
+    .onboarding-modal-header {
+        padding: 1rem;
+    }
+
+    .onboarding-modal-header h2 {
+        font-size: 1.2rem;
+    }
+
+    .onboarding-content {
+        padding: 1.5rem;
+    }
+}
+

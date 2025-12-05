@@ -1,0 +1,302 @@
+﻿@{
+    ViewData["Title"] = "MoppiGo | Partner Kayıt Ekranı";
+    Layout = null; 
+}
+
+<style>
+    html, body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background-color: #121212;
+        color: #fff;
+        overflow: hidden;
+    }
+
+    /* Sol üst MoppiGo logosu */
+    .moppigo-brand {
+        position: absolute;
+        top: 3vh;
+        left: 4vw;
+        color: #FF7A00;
+        font-weight: 700;
+        font-size: 3vmin;
+        letter-spacing: 0.2vmin;
+        z-index: 10;
+    }
+
+    /* Ekran ortalama */
+    .main-wrapper {
+        height: 100vh;
+        width: 100vw;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+    }
+
+    /* Form kutusu */
+    .register-container {
+        width: min(86vw, 96vmin);
+        background: #1c1c1c;
+        border-radius: 2vmin;
+        box-shadow: 0 0 2vmin rgba(0,0,0,0.6);
+        padding: 4vmin;
+        overflow-y: auto;
+        max-height: 85vh;
+    }
+
+    h2 {
+        color: #FF7A00;
+        text-align: center;
+        font-size: 2.6vmin;
+        font-weight: 600;
+        margin-bottom: 3vmin;
+    }
+
+    .section-title {
+        border-bottom: 0.2vmin solid #333;
+        padding-bottom: 0.5vmin;
+        margin-top: 3.5vmin;
+        color: #ccc;
+        font-size: 2vmin;
+        font-weight: 500;
+    }
+
+    label {
+        font-weight: 500;
+        font-size: 1.8vmin;
+        margin-top: 1.8vmin;
+        display: block;
+    }
+
+    .form-control {
+        background-color: #2a2a2a;
+        border: none;
+        border-radius: 1.2vmin;
+        color: #fff;
+        padding: 1.6vmin 1.4vmin;
+        font-size: 1.8vmin;
+        width: 100%;
+    }
+
+    .form-control:focus {
+        background-color: #2f2f2f;
+        outline: none;
+        box-shadow: 0 0 0.4vmin #FF7A00;
+    }
+
+    /* Dosya yükleme */
+    .file-upload {
+        background-color: #2a2a2a;
+        border-radius: 1.2vmin;
+        padding: 1.5vmin;
+        color: #aaa;
+        text-align: center;
+        cursor: pointer;
+        margin-top: 1vmin;
+        font-size: 1.7vmin;
+        position: relative;
+    }
+
+    .file-upload img, .file-upload video {
+        margin-top: 1vmin;
+        width: 100%;
+        max-height: 25vmin;
+        object-fit: contain;
+        border-radius: 1vmin;
+        display: none;
+    }
+
+    input[type="file"] {
+        display: none;
+    }
+
+    .btn-primary {
+        background-color: #FF7A00;
+        border: none;
+        border-radius: 1.2vmin;
+        font-weight: 600;
+        font-size: 2vmin;
+        padding: 2vmin;
+        margin-top: 4vmin;
+        width: 100%;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .btn-primary:hover {
+        background-color: #e96f00;
+        transform: scale(1.02);
+    }
+
+    .download-links {
+        margin-top: 1.5vmin;
+    }
+
+    .download-links a {
+        display: inline-block;
+        margin-right: 2vmin;
+        color: #FF7A00;
+        font-weight: 500;
+        text-decoration: none;
+        font-size: 1.8vmin;
+    }
+
+    .form-check {
+        margin-top: 2vmin;
+        display: flex;
+        align-items: center;
+        gap: 1vmin;
+        font-size: 1.6vmin;
+    }
+
+    .form-check-label {
+        position: relative;
+        top: -0.9vmin;
+    }
+
+    .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2vmin;
+        justify-content: space-between;
+    }
+
+    .col-md-6 { flex: 1 1 46%; min-width: 42vmin; }
+    .col-md-4 { flex: 1 1 29%; min-width: 42vmin; }
+    .col-md-12 { flex: 1 1 100%; min-width: 100%; }
+</style>
+
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"]</title>
+</head>
+
+<div class="moppigo-brand">MoppiGo</div>
+
+<div class="main-wrapper">
+    <div class="register-container">
+        <h2>İş Ortağı Kayıt Formu</h2>
+
+        <form asp-controller="BusinessApplication" asp-action="Register" method="post" enctype="multipart/form-data">
+            <!-- Kişisel Bilgiler -->
+            <div class="section-title">Kişisel Bilgiler</div>
+            <div class="row">
+                <div class="col-md-6">
+                    <label>Ad Soyad</label>
+                    <input type="text" name="FullName" class="form-control" required />
+                </div>
+                <div class="col-md-6">
+                    <label>E-posta</label>
+                    <input type="email" name="Email" class="form-control" required />
+                </div>
+                <div class="col-md-6">
+                    <label>Telefon Numarası</label>
+                    <input type="tel" name="PhoneNumber" class="form-control" placeholder="+90..." required />
+                </div>
+                <div class="col-md-6">
+                    <label>T.C. Kimlik Numarası</label>
+                    <input type="text" name="IdentityNumber" maxlength="11" class="form-control" required />
+                </div>
+            </div>
+
+            <!-- Adres Bilgileri -->
+            <div class="section-title">Adres Bilgileri</div>
+            <div class="row">
+                <div class="col-md-4">
+                    <label>İl</label>
+                    <select name="City" class="form-control">
+                        <option>Seçiniz</option>
+                        <option>İstanbul</option>
+                        <option>Ankara</option>
+                        <option>İzmir</option>
+                        <option>Bursa</option>
+                        <option>Antalya</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label>İlçe</label>
+                    <input type="text" name="District" class="form-control" />
+                </div>
+                <div class="col-md-4">
+                    <label>Mahalle / Adres</label>
+                    <input type="text" name="Address" class="form-control" />
+                </div>
+            </div>
+
+            <!-- Kimlik Belgeleri -->
+            <div class="section-title">Kimlik Belgeleri</div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="file-upload" onclick="triggerUpload('IdFront', this)">
+                        Kimlik Ön Yüzü Yükle
+                        <input id="IdFront" type="file" name="IdFront" accept="image/*" onchange="previewFile(this, this.parentElement)" />
+                        <img />
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="file-upload" onclick="triggerUpload('IdBack', this)">
+                        Kimlik Arka Yüzü Yükle
+                        <input id="IdBack" type="file" name="IdBack" accept="image/*" onchange="previewFile(this, this.parentElement)" />
+                        <img />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video -->
+            <div class="section-title">Tanıtım Videosu</div>
+            <div class="file-upload" onclick="triggerUpload('IntroVideo', this)">
+                Tanıtım videosu yükleyin (max 100 MB)
+                <input id="IntroVideo" type="file" name="IntroVideo" accept="video/*" onchange="previewVideo(this, this.parentElement)" />
+                <video controls></video>
+            </div>
+
+            <!-- Sözleşmeler -->
+            <div class="section-title">Sözleşme Belgeleri</div>
+            <div class="download-links">
+                <a href="/docs/moppigo_sozlesme1.pdf" target="_blank">📄 Örnek Sözleşme 1</a>
+                <a href="/docs/moppigo_sozlesme2.pdf" target="_blank">📄 Örnek Sözleşme 2</a>
+            </div>
+
+            <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="agreementCheck" required />
+                <label class="form-check-label" for="agreementCheck">Yukarıdaki örnek sözleşmeyi inceledim ve şartları kabul ediyorum.
+                </label>
+            </div>
+
+            <button type="submit" class="btn-primary">Kaydı Tamamla</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    function triggerUpload(id, parent) {
+        const input = parent.querySelector('input[type=file]');
+        input.click();
+    }
+
+    function previewFile(input, parent) {
+        const file = input.files[0];
+        const img = parent.querySelector('img');
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = e => {
+                img.src = e.target.result;
+                img.style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+
+    function previewVideo(input, parent) {
+        const file = input.files[0];
+        const video = parent.querySelector('video');
+        if (file) {
+            const url = URL.createObjectURL(file);
+            video.src = url;
+            video.style.display = 'block';
+        }
+    }
+</script>

@@ -1,0 +1,268 @@
+@{
+    ViewData["Title"] = "MoppiGo | Partner Giriş";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/onboarding.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #121212 0%, #1a1a1a 100%);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .moppigo-brand {
+            position: fixed;
+            top: 3vh;
+            left: 4vw;
+            color: #FF7A00;
+            font-weight: 700;
+            font-size: 2.5rem;
+            letter-spacing: 0.2rem;
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        .login-container {
+            background: #1c1c1c;
+            border-radius: 1rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            padding: 3rem;
+            width: 100%;
+            max-width: 450px;
+            position: relative;
+            z-index: 1;
+        }
+
+        @@media (max-width: 768px) {
+            .login-container {
+                padding: 2rem 1.5rem;
+                margin: 1rem;
+            }
+
+            .moppigo-brand {
+                font-size: 1.8rem;
+                top: 2vh;
+                left: 2vw;
+            }
+        }
+
+        h2 {
+            color: #FF7A00;
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #ccc;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.875rem;
+            background-color: #2a2a2a;
+            border: 1px solid #333;
+            border-radius: 0.5rem;
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #FF7A00;
+            box-shadow: 0 0 0 3px rgba(255, 122, 0, 0.1);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 0.875rem;
+            background-color: #FF7A00;
+            border: none;
+            border-radius: 0.5rem;
+            color: #fff;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #e96f00;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 122, 0, 0.3);
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+            background-color: #d32f2f;
+            color: #fff;
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #aaa;
+        }
+
+        .register-link a {
+            color: #FF7A00;
+            text-decoration: none;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        .btn-oauth:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-google:hover {
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-apple:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="moppigo-brand">MoppiGo</div>
+    
+    <div class="login-container">
+        <h2>Partner Girişi</h2>
+        
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert">@ViewBag.Error</div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert">@TempData["Error"]</div>
+        }
+
+        <a href="/partner/external-login?provider=Google" class="btn-oauth btn-google" style="width: 100%; padding: 0.875rem; border: 1px solid #444; border-radius: 0.5rem; color: #333; font-weight: 600; font-size: 1rem; cursor: pointer; transition: all 0.3s; margin-bottom: 0.75rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; text-decoration: none; background-color: #fff;">
+            <svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg">
+                <path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z"/>
+                <path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.96-2.184l-2.908-2.258c-.806.54-1.837.86-3.052.86-2.347 0-4.33-1.584-5.037-3.716H.957v2.332C2.438 15.983 5.482 18 9 18z"/>
+                <path fill="#FBBC05" d="M3.963 10.712c-.18-.54-.282-1.117-.282-1.712 0-.595.102-1.172.282-1.712V4.956H.957C.348 6.175 0 7.55 0 9s.348 2.825.957 4.044l3.006-2.332z"/>
+                <path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.956L3.963 7.288C4.67 5.156 6.653 3.58 9 3.58z"/>
+            </svg>
+            Google ile Giriş Yap
+        </a>
+
+        <a href="/partner/external-login?provider=Apple" class="btn-oauth btn-apple" style="width: 100%; padding: 0.875rem; border: 1px solid #444; border-radius: 0.5rem; color: #fff; font-weight: 600; font-size: 1rem; cursor: pointer; transition: all 0.3s; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; text-decoration: none; background-color: #000;">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13.281 4.781c-.75.844-1.969 1.406-3.094 1.313-.156-.75.188-1.594.656-2.25.844-.937 2.156-1.5 3.094-1.313.188.75.281 1.594-.656 2.25zm.75 2.156c-1.125-.094-2.063.469-2.813.469-.75 0-1.406-.375-2.25-.375-.844 0-1.781.375-2.531 1.125-1.125 1.125-1.969 3.094-1.406 5.156.375 1.406 1.313 2.813 2.344 3.844.656.656 1.406 1.313 2.344 1.125.75-.094 1.125-.469 1.875-.469.75 0 .938.469 1.781.375.844-.094 1.594-.656 2.25-1.313.75-.75 1.125-1.5 1.5-2.344-1.125-.469-2.063-1.5-2.063-3.094 0-1.313.656-2.063 1.5-2.813-.75-.656-1.875-1.031-2.813-1.031z"/>
+            </svg>
+            Apple ile Giriş Yap
+        </a>
+
+        <div style="text-align: center; margin: 1.5rem 0; position: relative; color: #aaa;">
+            <span style="position: relative; background: #1c1c1c; padding: 0 1rem; z-index: 1;">veya</span>
+            <div style="position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: #444; z-index: 0;"></div>
+        </div>
+
+        <form method="post" asp-action="Login">
+            <div class="form-group">
+                <label>E-posta</label>
+                <input type="email" name="email" class="form-control" required placeholder="ornek@moppigo.com" />
+            </div>
+            
+            <div class="form-group">
+                <label>Şifre</label>
+                <input type="password" name="password" class="form-control" required placeholder="••••••••" />
+            </div>
+            
+            <button type="submit" class="btn-primary">Giriş Yap</button>
+        </form>
+
+        <div class="register-link">
+            <p>Hesabınız yok mu? <a asp-action="Register">Kayıt Ol</a></p>
+        </div>
+
+        <div style="margin-top: 2rem; padding: 1rem; background: #2a2a2a; border-radius: 0.5rem; font-size: 0.85rem; color: #aaa;">
+            <strong>Test Hesapları:</strong><br>
+            partner1@moppigo.com / 123456<br>
+            partner2@moppigo.com / 123456<br>
+            partner3@moppigo.com / 123456
+        </div>
+    </div>
+
+    <!-- Help Icon -->
+    <a href="#" id="helpIcon" class="help-icon" title="Yardım">?</a>
+
+    <!-- Onboarding Modal -->
+    <div id="onboardingOverlay" class="onboarding-overlay"></div>
+    <div id="onboardingModal" class="onboarding-modal">
+        <div class="onboarding-modal-header">
+            <h2>Giriş Yapma Rehberi</h2>
+            <button id="onboardingClose" class="onboarding-close">×</button>
+        </div>
+        <div id="onboardingContent" class="onboarding-content">
+            <h3>Nasıl Giriş Yapılır?</h3>
+            <p>MoppiGo partner paneline giriş yapmak için aşağıdaki yöntemlerden birini kullanabilirsiniz:</p>
+            
+            <div class="step">
+                <div class="step-title">1. Google ile Giriş</div>
+                <p>Google hesabınızla hızlıca giriş yapabilirsiniz. "Google ile Giriş Yap" butonuna tıklayın ve Google hesabınızı seçin.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-title">2. Apple ile Giriş</div>
+                <p>Apple ID'nizle giriş yapabilirsiniz. "Apple ile Giriş Yap" butonuna tıklayın ve Apple hesabınızla giriş yapın.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-title">3. E-posta ve Şifre ile Giriş</div>
+                <p>Kayıt olduğunuz e-posta adresinizi ve şifrenizi girerek giriş yapabilirsiniz.</p>
+            </div>
+
+            <h3>Önemli Notlar</h3>
+            <ul>
+                <li>Hesabınız yoksa <span class="highlight">"Kayıt Ol"</span> linkine tıklayarak yeni hesap oluşturabilirsiniz.</li>
+                <li>Şifrenizi unuttuysanız, lütfen destek ekibiyle iletişime geçin.</li>
+                <li>Test hesapları için sayfanın alt kısmındaki bilgileri kullanabilirsiniz.</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="~/js/floating-squares.js"></script>
+    <script src="~/js/onboarding.js"></script>
+</body>
+</html>
+

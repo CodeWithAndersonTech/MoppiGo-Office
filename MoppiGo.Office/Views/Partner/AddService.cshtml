@@ -1,0 +1,241 @@
+@{
+    ViewData["Title"] = "MoppiGo | Yeni Hizmet";
+    Layout = null;
+    var category = ViewBag.Category as MoppiGo.Office.Models.ServiceCategory;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #121212;
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .header {
+            background: #1c1c1c;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .brand {
+            color: #FF7A00;
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: 0.1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .nav-link, .btn-logout {
+            color: #ccc;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .nav-link:hover {
+            background: #2a2a2a;
+            color: #FF7A00;
+        }
+
+        .btn-logout {
+            background: #d32f2f;
+            color: #fff;
+        }
+
+        .btn-logout:hover {
+            background: #b71c1c;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .form-card {
+            background: #1c1c1c;
+            padding: 2.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            color: #FF7A00;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: #aaa;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #ccc;
+            font-weight: 500;
+        }
+
+        .form-control, textarea {
+            width: 100%;
+            padding: 0.875rem;
+            background-color: #2a2a2a;
+            border: 1px solid #333;
+            border-radius: 0.5rem;
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus, textarea:focus {
+            outline: none;
+            border-color: #FF7A00;
+            box-shadow: 0 0 0 3px rgba(255, 122, 0, 0.1);
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-check {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #ccc;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn-primary, .btn-secondary {
+            flex: 1;
+            padding: 0.875rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #FF7A00;
+            border: none;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #e96f00;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #2a2a2a;
+            border: 1px solid #333;
+            color: #fff;
+        }
+
+        .btn-secondary:hover {
+            background: #333;
+        }
+
+        .alert {
+            background: #8b0000;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="brand">MoppiGo</div>
+        <div class="nav-links">
+            <a href="@Url.Action("Dashboard")" class="nav-link">Panel</a>
+            <a href="@Url.Action("Regions")" class="nav-link">Bölgelerim</a>
+            <a href="@Url.Action("Services")" class="nav-link">Hizmetlerim</a>
+            <a href="@Url.Action("Logout")" class="btn-logout">Çıkış Yap</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="form-card">
+            <div class="page-header">
+                <h1>Yeni Hizmet Ekle</h1>
+                @if (category != null)
+                {
+                    <p>@category.Icon @category.Name kategorisine yeni hizmet ekleyin.</p>
+                }
+            </div>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert">@ViewBag.Error</div>
+            }
+
+            <form method="post">
+                <div class="form-group">
+                    <label>Hizmet Adı</label>
+                    <input type="text" name="name" class="form-control" required placeholder="Örneğin: Araç Seramik Kaplama" />
+                </div>
+
+                <div class="form-group">
+                    <label>Hizmet Açıklaması</label>
+                    <textarea name="description" placeholder="Hizmetinizin detaylarını yazın"></textarea>
+                </div>
+
+                <div class="form-group form-check">
+                    <input type="hidden" name="isActive" value="false" />
+                    <input type="checkbox" id="isActive" name="isActive" value="true" checked />
+                    <label for="isActive">Hizmet aktif olsun</label>
+                </div>
+
+                <div class="btn-group">
+                    <a href="@Url.Action("CategoryServices", new { categoryId = category?.Id ?? 0 })" class="btn-secondary">İptal</a>
+                    <button type="submit" class="btn-primary">Hizmeti Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="~/js/floating-squares.js"></script>
+</body>
+</html>
+

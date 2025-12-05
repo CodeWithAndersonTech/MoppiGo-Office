@@ -1,0 +1,269 @@
+@{
+    ViewData["Title"] = "MoppiGo | Partner Paneli";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/onboarding.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #121212;
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .header {
+            background: #1c1c1c;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .brand {
+            color: #FF7A00;
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: 0.1rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .user-name {
+            color: #ccc;
+        }
+
+        .btn-logout {
+            padding: 0.5rem 1.5rem;
+            background: #d32f2f;
+            color: #fff;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .btn-logout:hover {
+            background: #b71c1c;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .welcome-section {
+            margin-bottom: 3rem;
+        }
+
+        .welcome-section h1 {
+            color: #FF7A00;
+            margin-bottom: 0.5rem;
+        }
+
+        .welcome-section p {
+            color: #aaa;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: #1c1c1c;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card h3 {
+            color: #FF7A00;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .stat-label {
+            color: #aaa;
+            margin-top: 0.5rem;
+        }
+
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .action-card {
+            background: #1c1c1c;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            text-decoration: none;
+            color: #fff;
+            display: block;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .action-card:hover {
+            border-color: #FF7A00;
+            transform: translateY(-5px);
+        }
+
+        .action-card h3 {
+            color: #FF7A00;
+            margin-bottom: 0.5rem;
+        }
+
+        .action-card p {
+            color: #aaa;
+            margin-top: 0.5rem;
+        }
+
+        .icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="brand">MoppiGo</div>
+        <div class="user-info">
+            <span class="user-name">Hoş geldiniz, @ViewBag.Partner.FullName</span>
+            <a href="@Url.Action("Logout")" class="btn-logout">Çıkış Yap</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="welcome-section">
+            <h1>Partner Paneli</h1>
+            <p>Hizmetlerinizi ve bölgelerinizi yönetin</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Hizmet Verdiğim Bölgeler</h3>
+                <div class="stat-value">@ViewBag.RegionsCount</div>
+                <div class="stat-label">Aktif Bölge</div>
+            </div>
+            <div class="stat-card">
+                <h3>Toplam Hizmetlerim</h3>
+                <div class="stat-value">@ViewBag.ServicesCount</div>
+                <div class="stat-label">Hizmet Sayısı</div>
+            </div>
+            <div class="stat-card">
+                <h3>Aktif Hizmetlerim</h3>
+                <div class="stat-value">@ViewBag.ActiveServicesCount</div>
+                <div class="stat-label">Aktif Hizmet</div>
+            </div>
+        </div>
+
+        <div class="actions-grid">
+            <a href="@Url.Action("Regions")" class="action-card">
+                <div class="icon">📍</div>
+                <h3>Bölgelerim</h3>
+                <p>Hizmet verdiğiniz bölgeleri görüntüleyin</p>
+            </a>
+            <a href="@Url.Action("Services")" class="action-card">
+                <div class="icon">🛠️</div>
+                <h3>Hizmetlerim</h3>
+                <p>Hizmetlerinizi listeleyin ve fiyat belirleyin</p>
+            </a>
+            <a href="@Url.Action("RegionServices")" class="action-card">
+                <div class="icon">📍</div>
+                <h3>Bölge Hizmetleri</h3>
+                <p>Hangi bölgede hangi hizmeti verdiğinizi görüntüleyin</p>
+            </a>
+        </div>
+    </div>
+
+    <!-- Help Icon -->
+    <a href="#" id="helpIcon" class="help-icon" title="Yardım">?</a>
+
+    <!-- Onboarding Modal -->
+    <div id="onboardingOverlay" class="onboarding-overlay"></div>
+    <div id="onboardingModal" class="onboarding-modal">
+        <div class="onboarding-modal-header">
+            <h2>Partner Paneli Rehberi</h2>
+            <button id="onboardingClose" class="onboarding-close">×</button>
+        </div>
+        <div id="onboardingContent" class="onboarding-content">
+            <h3>Hoş Geldiniz!</h3>
+            <p>Partner panelinde hizmetlerinizi ve bölgelerinizi yönetebilirsiniz. Bu sayfada genel istatistiklerinizi görebilir ve hızlı erişim menülerine ulaşabilirsiniz.</p>
+            
+            <h3>İstatistikler</h3>
+            <ul>
+                <li><span class="highlight">Hizmet Verdiğim Bölgeler:</span> Toplam kaç bölgede hizmet verdiğinizi gösterir.</li>
+                <li><span class="highlight">Toplam Hizmetlerim:</span> Seçtiğiniz tüm hizmetlerin sayısını gösterir.</li>
+                <li><span class="highlight">Aktif Hizmetlerim:</span> Şu anda aktif olan hizmetlerinizin sayısını gösterir.</li>
+            </ul>
+
+            <h3>Hızlı Erişim Menüleri</h3>
+            <div class="step">
+                <div class="step-title">📍 Bölgelerim</div>
+                <p>Hizmet verdiğiniz bölgeleri görüntüleyebilir, yeni bölge ekleyebilir veya mevcut bölgeleri düzenleyebilirsiniz.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-title">🛠️ Hizmetlerim</div>
+                <p>Sunulan hizmetlerden seçim yapabilir, hizmetlerinizi aktif/pasif yapabilir ve fiyat belirleyebilirsiniz.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-title">📍 Bölge Hizmetleri</div>
+                <p>Hangi bölgede hangi hizmeti verdiğinizi görüntüleyebilir ve bölge bazlı hizmet yönetimi yapabilirsiniz.</p>
+            </div>
+
+            <h3>İpuçları</h3>
+            <ul>
+                <li>Yeni bölge eklemek için "Bölgelerim" menüsünü kullanın.</li>
+                <li>Hizmet seçmek ve fiyat belirlemek için "Hizmetlerim" menüsünü kullanın.</li>
+                <li>Bölge bazlı hizmet yönetimi için "Bölge Hizmetleri" menüsünü kullanın.</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="~/js/floating-squares.js"></script>
+    <script src="~/js/onboarding.js"></script>
+</body>
+</html>
+
